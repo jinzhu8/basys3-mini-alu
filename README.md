@@ -59,6 +59,15 @@ The ALU and display modules were validated in Vivado simulation using the lab-pr
 
 I also wrote a self-checking testbench (`tb/miniALU_selfcheck_tb.sv`) with an independent golden model. Since the input space is small, it checks all 1024 combinations of operands, operation, and sign exhaustively, compares each result automatically (including `X`/`Z` detection via case inequality), and reports a single PASS/FAIL verdict.
 
+On hardware, I programmed the Basys 3 with the generated bitstream and verified each operation on the seven-segment display:
+
+| `op1` | `op2` | `operation` | `sign` | Expected | Displayed |
+| --- | --- | --- | --- | --- | --- |
+| 10 | 15 | 0 | 0 | 10 + 15 = 25 | 0025 |
+| 3 | 2 | 0 | 1 | 3 - 2 = 1 | 0001 |
+| 1 | 8 | 1 | 0 | 1 << 8 = 256 | 0256 |
+| 12 | 2 | 1 | 1 | 12 >> 2 = 3 | 0003 |
+
 <!-- TODO: Add a simulation waveform screenshot here. -->
 <!-- ![Simulation waveform](docs/images/simulation.png) -->
 
