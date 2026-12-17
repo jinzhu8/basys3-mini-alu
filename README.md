@@ -57,6 +57,8 @@ flowchart LR
 
 The ALU and display modules were validated in Vivado simulation using the lab-provided testbenches (`miniALU_tb` and `display_tb`), then synthesized, implemented, and programmed onto the Basys 3. The working design was demonstrated on hardware and checked off in person by the DAV leads.
 
+I also wrote a self-checking testbench (`tb/miniALU_selfcheck_tb.sv`) with an independent golden model. Since the input space is small, it checks all 1024 combinations of operands, operation, and sign exhaustively, compares each result automatically (including `X`/`Z` detection via case inequality), and reports a single PASS/FAIL verdict.
+
 <!-- TODO: Add a simulation waveform screenshot here. -->
 <!-- ![Simulation waveform](docs/images/simulation.png) -->
 
@@ -64,7 +66,7 @@ The ALU and display modules were validated in Vivado simulation using the lab-pr
 
 ```
 src/            SystemVerilog sources (miniALU, displayEncoder, sevenSegDigit, calculator_top, seg_driver)
-tb/             Testbenches (provided with the lab)
+tb/             Testbenches (lab-provided, plus my self-checking miniALU testbench)
 constraints/    Basys 3 pin constraints (basys3.xdc)
 docs/images/    Board photo and simulation screenshots
 ```
@@ -86,7 +88,7 @@ docs/images/    Board photo and simulation screenshots
 
 ## Future work
 
-- Write a self-checking testbench with directed and randomized stimulus and an automatic golden-model checker.
+- Extend self-checking verification to the display path (encoder + seven-segment encoding).
 - Add overflow / sign indication on the board LEDs.
 
 ## Attribution
