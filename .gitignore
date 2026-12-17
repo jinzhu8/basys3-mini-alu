@@ -1,0 +1,14 @@
+# Vivado build artifacts
+*.cache/
+*.runs/
+*.sim/
+*.hw/
+*.ip_user_files/
+*.gen/
+.Xil/
+*.bit
+*.dcp
+*.jou
+*.log
+*.str
+*.wdb
